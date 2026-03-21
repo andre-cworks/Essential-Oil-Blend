@@ -1,0 +1,17 @@
+export const INTENTS_MAP = {
+  "wealth & luck": ["Bergamot", "Ginger", "Orange Organic", "Patchouli", "Frankincense", "Lemon", "Cedarwood", "Vetiver"],
+  "sleep & relaxation": ["Lavender Organic", "Vetiver", "Cedarwood", "Sandalwood", "Frankincense", "Ylang Ylang Organic", "Neroli", "Clary Sage"],
+  "focus & concentration": ["Rosemary Organic", "Lemon", "Eucalyptus", "Cedarwood", "Frankincense", "Peppermint", "Bergamot", "Juniper Organic"],
+  "immune support": ["Tea Tree Organic", "Eucalyptus", "Frankincense", "Lemon", "Ginger", "Lavender Organic", "Rosemary Organic", "Juniper Organic"],
+  "pain relief": ["Lavender Organic", "Eucalyptus", "Rosemary Organic", "Ginger", "Frankincense", "Clary Sage", "Peppermint", "Juniper Organic"],
+  "respiratory health": ["Eucalyptus", "Peppermint", "Frankincense", "Tea Tree Organic", "Cedarwood", "Rosemary Organic", "Ginger", "Lemon"],
+  "spiritual grounding": ["Frankincense", "Sandalwood", "Vetiver", "Cedarwood", "Patchouli", "Juniper Organic", "Clary Sage", "Rose"],
+  "mood uplift": ["Bergamot", "Orange Organic", "Lemon", "Rose", "Neroli", "Ylang Ylang Organic", "Geranium", "Clary Sage"],
+  "purification & protection": ["Tea Tree Organic", "Frankincense", "Juniper Organic", "Lavender Organic", "Cedarwood", "Lemon", "Eucalyptus", "Rosemary Organic"],
+  "anxiety & stress": ["Lavender Organic", "Bergamot", "Clary Sage", "Neroli", "Rose", "Frankincense", "Vetiver", "Ylang Ylang Organic"],
+  "hormone balance": ["Clary Sage", "Geranium", "Rose", "Lavender Organic", "Ylang Ylang Organic", "Bergamot", "Frankincense", "Neroli"],
+  "detox & lymphatic": ["Juniper Organic", "Lemon", "Ginger", "Rosemary Organic", "Geranium", "Patchouli", "Cedarwood", "Vetiver"],
+  "energy & vitality": ["Rosemary Organic", "Ginger", "Orange Organic", "Lemon", "Eucalyptus", "Peppermint", "Bergamot", "Frankincense"],
+  "skin healing": ["Lavender Organic", "Tea Tree Organic", "Frankincense", "Geranium", "Rose", "Neroli", "Patchouli", "Sandalwood"],
+  "sexual wellness": ["Ylang Ylang Organic", "Rose", "Sandalwood", "Patchouli", "Neroli", "Clary Sage", "Vetiver", "Ginger"],
+};
