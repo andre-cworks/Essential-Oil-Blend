@@ -1,13 +1,21 @@
 import { useEffect } from 'react';
 import { findOil } from '../../utils/oilUtils';
 import { OILS } from '../../data/oils';
+import {
+  FAMILY_EMOJI,
+  NOTE_EMOJI,
+  ELEMENT_EMOJI,
+  CHAKRA_EMOJI,
+  CHAKRA_CLASS,
+  ZODIAC_SYMBOL,
+  PLANETARY_EMOJI,
+} from '../../utils/constants';
 
 export default function OilModal({ oilName, blend, onAdd, onRemove, onClose, onOpenOil }) {
   const oil = findOil(oilName);
   const blendSet = new Set(blend.map(n => n.toLowerCase()));
   const inBlend = oil && blendSet.has(oil.name.toLowerCase());
 
-  // Close on ESC
   useEffect(() => {
     const handler = (e) => { if (e.key === 'Escape') onClose(); };
     document.addEventListener('keydown', handler);
@@ -24,11 +32,15 @@ export default function OilModal({ oilName, blend, onAdd, onRemove, onClose, onO
         <div className="modal__header">
           <div className="modal__title-block">
             <div className="modal__name">{oil.name}</div>
-            <div className="oil-card__badges" style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
-              <span className={`badge badge--note-${oil.note.toLowerCase()}`}>{oil.note} note</span>
-              <span className="badge badge--family">{oil.family}</span>
+            <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+              <span className={`badge badge--note-${oil.note.toLowerCase()}`}>
+                {NOTE_EMOJI[oil.note]} {oil.note} note
+              </span>
+              <span className="badge badge--family">
+                {FAMILY_EMOJI[oil.family]} {oil.family}
+              </span>
               <span className="badge badge--family" style={{ background: '#f0ebe0' }}>
-                Intensity {oil.intensity}/5
+                {'●'.repeat(oil.intensity)}{'○'.repeat(5 - oil.intensity)} {oil.intensity}/5
               </span>
             </div>
           </div>
@@ -37,45 +49,59 @@ export default function OilModal({ oilName, blend, onAdd, onRemove, onClose, onO
 
         <div className="modal__body">
           {oil.benefits && (
-            <Section title="Benefits">
+            <Section title="💚 Benefits">
               <p className="modal__section-text">{oil.benefits}</p>
             </Section>
           )}
           {oil.psyche && (
-            <Section title="Psychological Effects">
+            <Section title="🧠 Psychological Effects">
               <p className="modal__section-text">{oil.psyche}</p>
             </Section>
           )}
           {oil.metaphysical && (
-            <Section title="Metaphysical Properties">
+            <Section title="✨ Metaphysical Properties">
               <p className="modal__section-text">{oil.metaphysical}</p>
             </Section>
           )}
           {oil.system && (
-            <Section title="Body Systems">
+            <Section title="🫀 Body Systems">
               <p className="modal__section-text">{oil.system}</p>
             </Section>
           )}
           {oil.chakras?.length > 0 && (
-            <Section title="Chakras">
+            <Section title="🔮 Chakras">
               <div className="modal__chips">
                 {oil.chakras.map(c => (
-                  <span key={c} className="badge badge--family">{c}</span>
+                  <span key={c} className={`badge ${CHAKRA_CLASS[c] || 'badge--family'}`}>
+                    {CHAKRA_EMOJI[c]} {c}
+                  </span>
                 ))}
               </div>
             </Section>
           )}
           {(oil.element || oil.zodiac?.length > 0 || oil.planetaryDays?.length > 0) && (
-            <Section title="Cosmic Correspondences">
+            <Section title="🌌 Cosmic Correspondences">
               <div className="modal__chips">
-                {oil.element && <span className="badge badge--family">🔥 {oil.element}</span>}
-                {oil.zodiac?.map(z => <span key={z} className="badge badge--note-middle">{z}</span>)}
-                {oil.planetaryDays?.map(d => <span key={d} className="badge badge--note-top">{d}</span>)}
+                {oil.element && (
+                  <span className="badge badge--family">
+                    {ELEMENT_EMOJI[oil.element]} {oil.element}
+                  </span>
+                )}
+                {oil.zodiac?.map(z => (
+                  <span key={z} className="badge badge--note-middle">
+                    {ZODIAC_SYMBOL[z]} {z}
+                  </span>
+                ))}
+                {oil.planetaryDays?.map(d => (
+                  <span key={d} className="badge badge--note-top">
+                    {PLANETARY_EMOJI[d]} {d}
+                  </span>
+                ))}
               </div>
             </Section>
           )}
           {oil.blendsWith?.length > 0 && (
-            <Section title="Blends Well With">
+            <Section title="💧 Blends Well With">
               <div className="modal__chips">
                 {oil.blendsWith.map(name => {
                   const inDB = isOilInDB(name);

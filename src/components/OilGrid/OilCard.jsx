@@ -1,3 +1,5 @@
+import { FAMILY_EMOJI, NOTE_EMOJI } from '../../utils/constants';
+
 export default function OilCard({ oil, inBlend, onAdd, onRemove, onOpenModal }) {
   const handleToggle = (e) => {
     e.stopPropagation();
@@ -23,8 +25,8 @@ export default function OilCard({ oil, inBlend, onAdd, onRemove, onOpenModal }) 
       </div>
 
       <div className="oil-card__badges">
-        <span className={`badge badge--note-${oil.note.toLowerCase()}`}>{oil.note}</span>
-        <span className="badge badge--family">{oil.family}</span>
+        <span className={`badge badge--note-${oil.note.toLowerCase()}`}>{NOTE_EMOJI[oil.note]} {oil.note}</span>
+        <span className="badge badge--family">{FAMILY_EMOJI[oil.family]} {oil.family}</span>
       </div>
 
       <div className="oil-card__intensity">
